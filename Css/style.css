@@ -1,0 +1,244 @@
+:root {
+    --primary-color: #fefefe;
+    --secondary-color: orange;
+    --text-color: #ddd;
+    --bg-overlay: rgba(0,0,0,0.4);
+    --bg-main: url('../Images/bg2.jpg');
+    --header-bg: rgba(0,0,0,0.6);
+}
+
+body.light-theme {
+    --primary-color: #111;
+    --secondary-color: orange;
+    --text-color: #222;
+    --bg-overlay: rgba(255,255,255,0.3);
+    --header-bg: rgba(255,255,255,0.8);
+}
+
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* Container */
+.container{
+    min-height: 100vh;
+    background:
+        linear-gradient(var(--bg-overlay), var(--bg-overlay)),
+        url(../Images/bg1.jpg);
+    background-size: cover;
+    background-position: center;
+    color: var(--primary-color);
+    position: relative;
+    transition: all 0.5s ease;
+}
+
+/* Header */
+.header{
+    background: var(--header-bg);
+    box-shadow: 0 0 10px rgba(80,80,80,0.6);
+    transition: all 0.5s ease;
+}
+
+.nav{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+}
+
+.nav-left{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo{
+    width: 45px;
+    cursor: pointer;
+}
+
+.nav-links{
+    list-style: none;
+    display: flex;
+    gap: 15px;
+}
+
+.nav-links a{
+    color: var(--primary-color);
+    text-decoration: none;
+    padding: 8px 5px;
+    position: relative;
+}
+
+.nav-links a::after{
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0;
+    height: 2px;
+    background: var(--secondary-color);
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after{
+    width: 100%;
+}
+
+.nav-right{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.menu-btn{
+    display: none;
+    background: none;
+    border: none;
+    font-size: 26px;
+    color: white;
+    cursor: pointer;
+}
+
+
+/* Language Button */
+.lang-btn{
+    background: var(--secondary-color);
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+    padding: 8px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.5s ease;
+}
+
+.lang-btn:hover{
+    background: white;
+    color: black;
+}
+
+/* Hero Section */
+.hero{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: left;
+    max-width: 500px;
+}
+
+.hero-title{
+    font-size: 64px;
+    font-weight: bold;
+    line-height: 1.1;
+}
+
+.hero-title span{
+    display: block;
+}
+
+.highlight{
+    display: inline;
+    color: var(--secondary-color);
+}
+
+.hero-text{
+    margin: 15px 0 25px;
+    color: var(--text-color);
+}
+
+/* Buttons */
+.primary-btn{
+    padding: 12px 25px;
+    background: var(--secondary-color);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.primary-btn:hover{
+    transform: scale(1.05);
+}
+
+.primary-btn:active{
+    transform: scale(0.95);
+}
+
+/* Crypto Cards */
+.crypto-container{
+    position: absolute;
+    bottom: 40px;
+    right: 40px;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.crypto-card{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 20px;
+    border: 1px solid var(--primary-color);
+    border-radius: 10px;
+    backdrop-filter: blur(4px);
+    transition: all 0.5s ease;
+}
+
+.crypto-card img{
+    width: 35px;
+}
+
+.price{
+    font-weight: bold;
+}
+
+.type{
+    color: var(--secondary-color);
+    font-size: 14px;
+}
+
+
+@media (max-width: 768px){
+
+    .menu-btn{
+        display: block;
+    }
+
+    .nav-links{
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: rgba(0,0,0,0.95);
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        padding: 20px 0;
+
+        /* hidden by default */
+        display: none;
+    }
+
+    .nav-links.active{
+        display: flex;
+    }
+}
+
+@media (max-width: 480px){
+    .hero-title{
+        font-size: 42px;
+    }
+
+    .crypto-container{
+        margin-left: 20px;
+        right: 20px;
+        bottom: 20px;
+    }
+}
